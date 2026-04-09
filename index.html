@@ -154,7 +154,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:
 
   <div class="q-card" data-q="brand_blue">
     <div class="q-label">What shade of blue should replace the current grayish-blue?</div>
-    <div class="q-sublabel">This will be used for badges, filters, icons, and accents site-wide.</div>
+    <div class="q-sublabel">Where you see it now: The filter pills on the Visitors page ("All Events", "Identity", "Has Email", "Has Phone"), the metric card subtitles ("Identified Visitors", "Phone Numbers"), table header text, sidebar active highlight, and badge outlines across every page. Currently a muted slate-gray (#64748b).</div>
     <div class="q-options" data-type="radio">
       <div class="q-opt" data-val="chatbot_blue"><span class="radio"></span>Chatbot circle blue (#3B82F6 — the blue from the support widget)</div>
       <div class="q-opt" data-val="sky_blue"><span class="radio"></span>Sky blue (#0EA5E9 — lighter, more vibrant)</div>
@@ -166,6 +166,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:
 
   <div class="q-card" data-q="badge_color_scheme">
     <div class="q-label">What color should "Active" and "Identified" status badges be?</div>
+    <div class="q-sublabel">Where you see it now: The "Active" pill on the Pixels page next to each pixel row, and the "Identified" / "Partially Identified" badge on the Visitor Detail page next to the visitor's name. Currently purple/violet.</div>
     <div class="q-options" data-type="radio">
       <div class="q-opt" data-val="green"><span class="radio"></span>Green (#10B981)</div>
       <div class="q-opt" data-val="blue"><span class="radio"></span>Blue (match the accent color)</div>
@@ -193,6 +194,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:
 
   <div class="q-card" data-q="phone_display">
     <div class="q-label">Which phone numbers should be visible on visitor profiles?</div>
+    <div class="q-sublabel">Where you see it now: Visitor Detail page &gt; "Phone Numbers" section on the right side. Some visitors show 10-13 numbers including landlines. CEO noted "we want the line numbers to be gone."</div>
     <div class="q-options" data-type="radio">
       <div class="q-opt" data-val="mobile_only"><span class="radio"></span>Mobile only (hide all landlines)</div>
       <div class="q-opt" data-val="mobile_first"><span class="radio"></span>Mobile first, show landlines collapsed/expandable</div>
@@ -203,6 +205,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:
 
   <div class="q-card" data-q="email_display">
     <div class="q-label">How many emails should show per visitor?</div>
+    <div class="q-sublabel">Where you see it now: Visitor Detail page &gt; "Email Addresses" section on the left side. Some visitors show 5+ emails including a long concatenated row at the bottom. CEO noted "only want a biz email and personal."</div>
     <div class="q-options" data-type="radio">
       <div class="q-opt" data-val="one_each"><span class="radio"></span>1 personal + 1 business (best of each)</div>
       <div class="q-opt" data-val="best_only"><span class="radio"></span>1 best email only (verified preferred)</div>
@@ -231,6 +234,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:
 
   <div class="q-card" data-q="overview_graphs">
     <div class="q-label">Which graphs should appear on the Overview page? (select all)</div>
+    <div class="q-sublabel">Where you see it now: The Home/Overview page (first page after login). Currently shows "Traffic Trends", "Top Traffic Sources", "Top Pages" (duplicated), and "Live Identified Feed" sections — all with zero/empty data. CEO wants "as many graphs as we can possibly think of."</div>
     <div class="q-options" data-type="multi">
       <div class="q-opt" data-val="traffic_trends"><span class="check"></span>Traffic trends over time (line chart)</div>
       <div class="q-opt" data-val="top_sources"><span class="check"></span>Top traffic sources (bar chart)</div>
@@ -246,6 +250,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:
 
   <div class="q-card" data-q="overview_customize">
     <div class="q-label">Should clients be able to customize their Overview layout?</div>
+    <div class="q-sublabel">CEO noted: "having a little bit of an option for them to customize a dashboard or an overview as to their standard and their liking."</div>
     <div class="q-options" data-type="radio">
       <div class="q-opt" data-val="fixed"><span class="radio"></span>Fixed layout — same for everyone (simpler, faster to build)</div>
       <div class="q-opt" data-val="drag"><span class="radio"></span>Drag-and-drop customizable (like a dashboard builder)</div>
@@ -256,6 +261,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:
 
   <div class="q-card" data-q="empty_state">
     <div class="q-label">When a new client has no data yet, what should the Overview show?</div>
+    <div class="q-sublabel">CEO noted: Overview "can't actually be built until everything else is unless we have mock data in there." Currently shows all zeros.</div>
     <div class="q-options" data-type="radio">
       <div class="q-opt" data-val="mock_data"><span class="radio"></span>Mock/demo data with a banner saying "Sample Data"</div>
       <div class="q-opt" data-val="setup_wizard"><span class="radio"></span>A setup checklist (install pixel, connect integrations, etc.)</div>
@@ -272,6 +278,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:
 
   <div class="q-card" data-q="integration_grid">
     <div class="q-label">Integration card layout preference?</div>
+    <div class="q-sublabel">Where you see it now: Integrations page &gt; the grid of cards showing Slack, GoHighLevel, Klaviyo, Zapier, Salesforce, etc. Currently 3 cards per row. CEO noted: "I want it as a one, two, one, two" (2-column).</div>
     <div class="q-options" data-type="radio">
       <div class="q-opt" data-val="two_col"><span class="radio"></span>2-column grid (larger cards, more detail)</div>
       <div class="q-opt" data-val="three_col"><span class="radio"></span>3-column grid (current — compact)</div>
@@ -282,6 +289,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:
 
   <div class="q-card" data-q="which_integrations">
     <div class="q-label">Which integrations are highest priority to actually work? (select all)</div>
+    <div class="q-sublabel">Currently the Connect/Disconnect buttons work visually but "Save Settings" does NOT persist. Which integrations should we wire up first for real data push?</div>
     <div class="q-options" data-type="multi">
       <div class="q-opt" data-val="ghl"><span class="check"></span>GoHighLevel</div>
       <div class="q-opt" data-val="slack"><span class="check"></span>Slack</div>
@@ -303,6 +311,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:
 
   <div class="q-card" data-q="billing_flow">
     <div class="q-label">How should billing/payment work?</div>
+    <div class="q-sublabel">Where you see it now: Billing page &gt; "Connect Bank" button. Currently returns internal error. CEO stressed: "This needs to have so many securities... I do not want to get sued." Currently using Plaid for ACH.</div>
     <div class="q-options" data-type="radio">
       <div class="q-opt" data-val="plaid_redirect"><span class="radio"></span>Redirect to Plaid's hosted page (most secure — leaves our app entirely)</div>
       <div class="q-opt" data-val="plaid_embed"><span class="radio"></span>Plaid embedded in-app (current approach — Plaid handles security)</div>
@@ -313,6 +322,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:
 
   <div class="q-card" data-q="billing_visibility">
     <div class="q-label">Who should see billing details?</div>
+    <div class="q-sublabel">CEO noted: "if someone has access to the site as a super admin, I don't want to see their bank info and what they put."</div>
     <div class="q-options" data-type="radio">
       <div class="q-opt" data-val="owner_only"><span class="radio"></span>Only the account owner (tenant_admin)</div>
       <div class="q-opt" data-val="owner_super"><span class="radio"></span>Owner + Super Admin</div>
@@ -329,6 +339,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:
 
   <div class="q-card" data-q="phase_order">
     <div class="q-label">Which phase should we tackle first?</div>
+    <div class="q-sublabel">Each phase takes roughly 1-2 days of focused development + QA. See the Roadmap tab for full task breakdowns.</div>
     <div class="q-options" data-type="radio">
       <div class="q-opt" data-val="p1"><span class="radio"></span>Phase 1: Global UI Polish (colors, badges, cleanup)</div>
       <div class="q-opt" data-val="p2"><span class="radio"></span>Phase 2: Visitors &amp; Detail (contact formatting)</div>
@@ -341,7 +352,7 @@ body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:
 
   <div class="q-card" data-q="mvp_scope">
     <div class="q-label">For the first client-facing release, which pages need to be perfect?</div>
-    <div class="q-sublabel">Everything else can show "Coming Soon".</div>
+    <div class="q-sublabel">Everything else will show "Coming Soon." This determines what we focus on before onboarding the first paying client.</div>
     <div class="q-options" data-type="multi">
       <div class="q-opt" data-val="overview"><span class="check"></span>Overview / Home</div>
       <div class="q-opt" data-val="visitors"><span class="check"></span>Visitors + Visitor Detail</div>
