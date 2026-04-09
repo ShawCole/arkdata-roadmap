@@ -12,12 +12,23 @@ body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:
 
 .container{max-width:1100px;margin:0 auto;padding:2rem 1.5rem 4rem}
 
-.header{text-align:center;padding:3rem 0 2.5rem;border-bottom:1px solid var(--border);margin-bottom:2.5rem}
+/* Nav tabs */
+.page-nav{display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:2.5rem;position:sticky;top:0;background:var(--bg);z-index:10;padding-top:.5rem}
+.page-nav button{padding:.75rem 1.5rem;font-family:var(--mono);font-size:.8rem;font-weight:600;color:var(--muted);background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;transition:all .15s}
+.page-nav button:hover{color:var(--text)}
+.page-nav button.active{color:var(--cyan);border-bottom-color:var(--cyan)}
+
+.page-section{display:none}
+.page-section.active{display:block}
+
+/* Header */
+.header{text-align:center;padding:2rem 0 2rem;border-bottom:1px solid var(--border);margin-bottom:2.5rem}
 .header h1{font-size:2rem;font-weight:700;letter-spacing:-.02em}
 .header h1 span{color:var(--blue)}
 .header .subtitle{color:var(--dim);font-size:1rem;margin-top:.5rem}
 .header .meta{display:flex;justify-content:center;gap:2rem;margin-top:1.25rem;font-family:var(--mono);font-size:.75rem;color:var(--muted)}
 
+/* Stats */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:2.5rem}
 .stat{background:var(--s1);border:1px solid var(--border);border-radius:10px;padding:1.25rem;text-align:center;position:relative;overflow:hidden}
 .stat::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
@@ -25,44 +36,70 @@ body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:
 .stat .val{font-family:var(--mono);font-size:2rem;font-weight:700;line-height:1}
 .stat .label{font-size:.7rem;color:var(--dim);text-transform:uppercase;letter-spacing:.08em;margin-top:.35rem}
 
+/* Phases */
 .phase{background:var(--s1);border:1px solid var(--border);border-radius:12px;margin-bottom:1.25rem;overflow:hidden;transition:border-color .2s}
 .phase:hover{border-color:var(--blue)}
 .phase-header{display:flex;align-items:center;gap:1rem;padding:1.25rem 1.5rem;cursor:pointer;user-select:none}
 .phase-num{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700;font-size:.85rem;flex-shrink:0}
-.p1{background:rgba(59,130,246,.15);color:var(--blue)}
-.p2{background:rgba(16,185,129,.15);color:var(--green)}
-.p3{background:rgba(6,182,212,.15);color:var(--cyan)}
-.p4{background:rgba(139,92,246,.15);color:var(--violet)}
-.p5{background:rgba(245,158,11,.15);color:var(--amber)}
-.p6{background:rgba(59,130,246,.15);color:var(--blue)}
-.p7{background:rgba(16,185,129,.15);color:var(--green)}
-.p8{background:rgba(139,92,246,.15);color:var(--violet)}
-.p9{background:rgba(239,68,68,.15);color:var(--red)}
+.p1{background:rgba(59,130,246,.15);color:var(--blue)}.p2{background:rgba(16,185,129,.15);color:var(--green)}.p3{background:rgba(6,182,212,.15);color:var(--cyan)}.p4{background:rgba(139,92,246,.15);color:var(--violet)}.p5{background:rgba(245,158,11,.15);color:var(--amber)}.p6{background:rgba(59,130,246,.15);color:var(--blue)}.p7{background:rgba(16,185,129,.15);color:var(--green)}.p8{background:rgba(139,92,246,.15);color:var(--violet)}.p9{background:rgba(239,68,68,.15);color:var(--red)}
 .phase-info{flex:1}
 .phase-info h3{font-size:1.05rem;font-weight:600}
 .phase-info .desc{font-size:.8rem;color:var(--dim);margin-top:.15rem}
 .phase-tags{display:flex;gap:1.25rem;font-family:var(--mono);font-size:.7rem;color:var(--muted);align-items:center}
 .tag{padding:.2rem .5rem;border-radius:4px;font-weight:600;font-size:.65rem;text-transform:uppercase;letter-spacing:.04em}
-.tag.high{background:rgba(239,68,68,.12);color:var(--red)}
-.tag.med{background:rgba(245,158,11,.12);color:var(--amber)}
-.tag.low{background:rgba(16,185,129,.12);color:var(--green)}
+.tag.high{background:rgba(239,68,68,.12);color:var(--red)}.tag.med{background:rgba(245,158,11,.12);color:var(--amber)}.tag.low{background:rgba(16,185,129,.12);color:var(--green)}
 .chevron{width:20px;height:20px;color:var(--muted);transition:transform .2s;flex-shrink:0}
 .phase.open .chevron{transform:rotate(90deg)}
-
 .phase-body{display:none;padding:0 1.5rem 1.25rem;border-top:1px solid var(--border)}
 .phase.open .phase-body{display:block}
 .task-list{list-style:none;padding:0;margin-top:1rem}
-.task-list li{display:flex;align-items:flex-start;gap:.6rem;padding:.4rem 0;font-size:.85rem;color:var(--text)}
+.task-list li{display:flex;align-items:flex-start;gap:.6rem;padding:.4rem 0;font-size:.85rem}
 .bullet{width:6px;height:6px;border-radius:50%;background:var(--muted);margin-top:.5rem;flex-shrink:0}
 .bullet.key{background:var(--blue)}
 .qa-box{margin-top:1rem;padding:.75rem 1rem;background:var(--s2);border-radius:8px;border-left:3px solid var(--green)}
 .qa-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--green);margin-bottom:.4rem;font-family:var(--mono);font-weight:600}
-.qa-text{font-size:.8rem;color:var(--dim);line-height:1.5}
+.qa-text{font-size:.8rem;color:var(--dim)}
 
 .source{margin-top:2.5rem;padding:1.5rem;background:var(--s1);border:1px solid var(--border);border-radius:10px}
 .source h3{font-size:.85rem;font-weight:600;margin-bottom:.75rem}
 .source-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.75rem}
-.source-item{display:flex;align-items:center;gap:.5rem;font-size:.8rem;color:var(--dim)}
+.source-item{font-size:.8rem;color:var(--dim)}
+
+/* Questionnaire */
+.q-section{margin-bottom:2rem}
+.q-section-title{font-size:1.1rem;font-weight:700;margin-bottom:.25rem;display:flex;align-items:center;gap:.6rem}
+.q-section-title .q-badge{font-family:var(--mono);font-size:.65rem;padding:.15rem .45rem;border-radius:4px;background:rgba(59,130,246,.12);color:var(--blue)}
+.q-section-desc{font-size:.8rem;color:var(--dim);margin-bottom:1.25rem}
+
+.q-card{background:var(--s1);border:1px solid var(--border);border-radius:10px;padding:1.25rem 1.5rem;margin-bottom:1rem}
+.q-card .q-label{font-size:.9rem;font-weight:600;margin-bottom:.75rem}
+.q-card .q-sublabel{font-size:.75rem;color:var(--muted);margin-bottom:.75rem;font-style:italic}
+
+.q-options{display:flex;flex-direction:column;gap:.5rem}
+.q-opt{display:flex;align-items:center;gap:.6rem;padding:.55rem .75rem;border-radius:8px;border:1px solid var(--border);cursor:pointer;transition:all .15s;font-size:.85rem}
+.q-opt:hover{border-color:var(--blue);background:rgba(59,130,246,.05)}
+.q-opt.selected{border-color:var(--blue);background:rgba(59,130,246,.1)}
+.q-opt .radio{width:16px;height:16px;border-radius:50%;border:2px solid var(--muted);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.q-opt.selected .radio{border-color:var(--blue)}
+.q-opt.selected .radio::after{content:'';width:8px;height:8px;border-radius:50%;background:var(--blue)}
+.q-opt .check{width:16px;height:16px;border-radius:4px;border:2px solid var(--muted);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .15s;font-size:.65rem}
+.q-opt.selected .check{border-color:var(--blue);background:var(--blue);color:#fff}
+
+.q-other{margin-top:.75rem}
+.q-other textarea{width:100%;background:var(--s2);border:1px solid var(--border);border-radius:8px;padding:.6rem .75rem;color:var(--text);font-family:var(--sans);font-size:.85rem;resize:vertical;min-height:60px;outline:none}
+.q-other textarea:focus{border-color:var(--blue)}
+.q-other textarea::placeholder{color:var(--muted)}
+
+.q-divider{height:1px;background:var(--border);margin:2rem 0}
+
+/* Copy button */
+.copy-bar{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--border);padding:1rem 0;display:flex;justify-content:center;gap:1rem;z-index:10}
+.copy-btn{padding:.75rem 2rem;border-radius:8px;border:none;font-family:var(--sans);font-size:.9rem;font-weight:600;cursor:pointer;transition:all .15s}
+.copy-btn.primary{background:var(--blue);color:#fff}
+.copy-btn.primary:hover{background:#2563eb}
+.copy-btn.copied{background:var(--green);color:#fff}
+.copy-btn.secondary{background:var(--s1);color:var(--dim);border:1px solid var(--border)}
+.copy-btn.secondary:hover{border-color:var(--blue);color:var(--text)}
 
 .footer{text-align:center;padding:2rem 0 0;color:var(--muted);font-size:.75rem;font-family:var(--mono)}
 
@@ -81,6 +118,14 @@ body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:
   </div>
 </div>
 
+<div class="page-nav">
+  <button class="active" data-tab="roadmap">Roadmap</button>
+  <button data-tab="questionnaire">Decision Questionnaire</button>
+</div>
+
+<!-- ═══ ROADMAP TAB ═══ -->
+<div id="tab-roadmap" class="page-section active">
+
 <div class="stats">
   <div class="stat blue"><div class="val">9</div><div class="label">Phases</div></div>
   <div class="stat green"><div class="val">70+</div><div class="label">Tasks</div></div>
@@ -98,13 +143,313 @@ body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:
     <div class="source-item">Transcribed &amp; categorized</div>
   </div>
 </div>
+</div>
+
+<!-- ═══ QUESTIONNAIRE TAB ═══ -->
+<div id="tab-questionnaire" class="page-section">
+
+<div class="q-section">
+  <div class="q-section-title">Color &amp; Branding <span class="q-badge">Phase 1</span></div>
+  <div class="q-section-desc">These questions determine the global look and feel applied across every page.</div>
+
+  <div class="q-card" data-q="brand_blue">
+    <div class="q-label">What shade of blue should replace the current grayish-blue?</div>
+    <div class="q-sublabel">This will be used for badges, filters, icons, and accents site-wide.</div>
+    <div class="q-options" data-type="radio">
+      <div class="q-opt" data-val="chatbot_blue"><span class="radio"></span>Chatbot circle blue (#3B82F6 — the blue from the support widget)</div>
+      <div class="q-opt" data-val="sky_blue"><span class="radio"></span>Sky blue (#0EA5E9 — lighter, more vibrant)</div>
+      <div class="q-opt" data-val="cyan"><span class="radio"></span>Cyan / Teal (#06B6D4 — more unique, stands out)</div>
+      <div class="q-opt" data-val="keep_current"><span class="radio"></span>Keep current color, just make it lighter</div>
+    </div>
+    <div class="q-other"><textarea placeholder="Other preference or hex code..."></textarea></div>
+  </div>
+
+  <div class="q-card" data-q="badge_color_scheme">
+    <div class="q-label">What color should "Active" and "Identified" status badges be?</div>
+    <div class="q-options" data-type="radio">
+      <div class="q-opt" data-val="green"><span class="radio"></span>Green (#10B981)</div>
+      <div class="q-opt" data-val="blue"><span class="radio"></span>Blue (match the accent color)</div>
+      <div class="q-opt" data-val="teal"><span class="radio"></span>Teal / Cyan</div>
+    </div>
+    <div class="q-other"><textarea placeholder="Other..."></textarea></div>
+  </div>
+
+  <div class="q-card" data-q="dark_mode">
+    <div class="q-label">Should the app remain dark theme only, or support light mode too?</div>
+    <div class="q-options" data-type="radio">
+      <div class="q-opt" data-val="dark_only"><span class="radio"></span>Dark theme only (current)</div>
+      <div class="q-opt" data-val="both"><span class="radio"></span>Dark + Light mode toggle</div>
+      <div class="q-opt" data-val="light_default"><span class="radio"></span>Light mode default with dark toggle</div>
+    </div>
+    <div class="q-other"><textarea placeholder="Other..."></textarea></div>
+  </div>
+</div>
+
+<div class="q-divider"></div>
+
+<div class="q-section">
+  <div class="q-section-title">Visitor Data Display <span class="q-badge">Phase 2</span></div>
+  <div class="q-section-desc">How visitor contact info should be formatted and filtered.</div>
+
+  <div class="q-card" data-q="phone_display">
+    <div class="q-label">Which phone numbers should be visible on visitor profiles?</div>
+    <div class="q-options" data-type="radio">
+      <div class="q-opt" data-val="mobile_only"><span class="radio"></span>Mobile only (hide all landlines)</div>
+      <div class="q-opt" data-val="mobile_first"><span class="radio"></span>Mobile first, show landlines collapsed/expandable</div>
+      <div class="q-opt" data-val="all_labeled"><span class="radio"></span>Show all, but clearly label mobile vs landline</div>
+    </div>
+    <div class="q-other"><textarea placeholder="Other..."></textarea></div>
+  </div>
+
+  <div class="q-card" data-q="email_display">
+    <div class="q-label">How many emails should show per visitor?</div>
+    <div class="q-options" data-type="radio">
+      <div class="q-opt" data-val="one_each"><span class="radio"></span>1 personal + 1 business (best of each)</div>
+      <div class="q-opt" data-val="best_only"><span class="radio"></span>1 best email only (verified preferred)</div>
+      <div class="q-opt" data-val="all_collapsed"><span class="radio"></span>Show all, but collapse beyond first 2</div>
+    </div>
+    <div class="q-other"><textarea placeholder="Other..."></textarea></div>
+  </div>
+
+  <div class="q-card" data-q="demographics_section">
+    <div class="q-label">Remove the demographics section from visitor detail entirely?</div>
+    <div class="q-sublabel">Demographics includes age range, gender, homeowner status, married, children, net worth, income range.</div>
+    <div class="q-options" data-type="radio">
+      <div class="q-opt" data-val="remove"><span class="radio"></span>Yes, remove completely</div>
+      <div class="q-opt" data-val="collapse"><span class="radio"></span>Keep but collapse by default (expandable)</div>
+      <div class="q-opt" data-val="keep"><span class="radio"></span>Keep visible — it's useful data</div>
+    </div>
+    <div class="q-other"><textarea placeholder="Other..."></textarea></div>
+  </div>
+</div>
+
+<div class="q-divider"></div>
+
+<div class="q-section">
+  <div class="q-section-title">Overview / Home Page <span class="q-badge">Phase 5</span></div>
+  <div class="q-section-desc">The first thing clients see when they log in.</div>
+
+  <div class="q-card" data-q="overview_graphs">
+    <div class="q-label">Which graphs should appear on the Overview page? (select all)</div>
+    <div class="q-options" data-type="multi">
+      <div class="q-opt" data-val="traffic_trends"><span class="check"></span>Traffic trends over time (line chart)</div>
+      <div class="q-opt" data-val="top_sources"><span class="check"></span>Top traffic sources (bar chart)</div>
+      <div class="q-opt" data-val="device_breakdown"><span class="check"></span>Device breakdown — desktop/mobile/tablet (donut)</div>
+      <div class="q-opt" data-val="identity_rate"><span class="check"></span>Identity resolution rate over time (area chart)</div>
+      <div class="q-opt" data-val="top_pages"><span class="check"></span>Top visited pages (horizontal bar)</div>
+      <div class="q-opt" data-val="live_feed"><span class="check"></span>Live identified visitor feed (real-time list)</div>
+      <div class="q-opt" data-val="geo_map"><span class="check"></span>Geographic visitor map (US heatmap)</div>
+      <div class="q-opt" data-val="industry_breakdown"><span class="check"></span>Visitor industry breakdown (pie chart)</div>
+    </div>
+    <div class="q-other"><textarea placeholder="Other graphs you'd like to see..."></textarea></div>
+  </div>
+
+  <div class="q-card" data-q="overview_customize">
+    <div class="q-label">Should clients be able to customize their Overview layout?</div>
+    <div class="q-options" data-type="radio">
+      <div class="q-opt" data-val="fixed"><span class="radio"></span>Fixed layout — same for everyone (simpler, faster to build)</div>
+      <div class="q-opt" data-val="drag"><span class="radio"></span>Drag-and-drop customizable (like a dashboard builder)</div>
+      <div class="q-opt" data-val="presets"><span class="radio"></span>Choose from 2-3 preset layouts</div>
+    </div>
+    <div class="q-other"><textarea placeholder="Other..."></textarea></div>
+  </div>
+
+  <div class="q-card" data-q="empty_state">
+    <div class="q-label">When a new client has no data yet, what should the Overview show?</div>
+    <div class="q-options" data-type="radio">
+      <div class="q-opt" data-val="mock_data"><span class="radio"></span>Mock/demo data with a banner saying "Sample Data"</div>
+      <div class="q-opt" data-val="setup_wizard"><span class="radio"></span>A setup checklist (install pixel, connect integrations, etc.)</div>
+      <div class="q-opt" data-val="empty_clean"><span class="radio"></span>Clean empty state with "Get Started" prompts</div>
+    </div>
+    <div class="q-other"><textarea placeholder="Other..."></textarea></div>
+  </div>
+</div>
+
+<div class="q-divider"></div>
+
+<div class="q-section">
+  <div class="q-section-title">Integrations &amp; Layout <span class="q-badge">Phase 8</span></div>
+
+  <div class="q-card" data-q="integration_grid">
+    <div class="q-label">Integration card layout preference?</div>
+    <div class="q-options" data-type="radio">
+      <div class="q-opt" data-val="two_col"><span class="radio"></span>2-column grid (larger cards, more detail)</div>
+      <div class="q-opt" data-val="three_col"><span class="radio"></span>3-column grid (current — compact)</div>
+      <div class="q-opt" data-val="list"><span class="radio"></span>Single-column list (like settings page)</div>
+    </div>
+    <div class="q-other"><textarea placeholder="Other..."></textarea></div>
+  </div>
+
+  <div class="q-card" data-q="which_integrations">
+    <div class="q-label">Which integrations are highest priority to actually work? (select all)</div>
+    <div class="q-options" data-type="multi">
+      <div class="q-opt" data-val="ghl"><span class="check"></span>GoHighLevel</div>
+      <div class="q-opt" data-val="slack"><span class="check"></span>Slack</div>
+      <div class="q-opt" data-val="zapier"><span class="check"></span>Zapier</div>
+      <div class="q-opt" data-val="hubspot"><span class="check"></span>HubSpot</div>
+      <div class="q-opt" data-val="salesforce"><span class="check"></span>Salesforce</div>
+      <div class="q-opt" data-val="klaviyo"><span class="check"></span>Klaviyo</div>
+      <div class="q-opt" data-val="sheets"><span class="check"></span>Google Sheets</div>
+      <div class="q-opt" data-val="webhook"><span class="check"></span>Custom Webhook</div>
+    </div>
+    <div class="q-other"><textarea placeholder="Other integrations..."></textarea></div>
+  </div>
+</div>
+
+<div class="q-divider"></div>
+
+<div class="q-section">
+  <div class="q-section-title">Billing &amp; Security <span class="q-badge">Phase 9</span></div>
+
+  <div class="q-card" data-q="billing_flow">
+    <div class="q-label">How should billing/payment work?</div>
+    <div class="q-options" data-type="radio">
+      <div class="q-opt" data-val="plaid_redirect"><span class="radio"></span>Redirect to Plaid's hosted page (most secure — leaves our app entirely)</div>
+      <div class="q-opt" data-val="plaid_embed"><span class="radio"></span>Plaid embedded in-app (current approach — Plaid handles security)</div>
+      <div class="q-opt" data-val="stripe"><span class="radio"></span>Switch to Stripe instead of Plaid (card payments, not ACH)</div>
+    </div>
+    <div class="q-other"><textarea placeholder="Other..."></textarea></div>
+  </div>
+
+  <div class="q-card" data-q="billing_visibility">
+    <div class="q-label">Who should see billing details?</div>
+    <div class="q-options" data-type="radio">
+      <div class="q-opt" data-val="owner_only"><span class="radio"></span>Only the account owner (tenant_admin)</div>
+      <div class="q-opt" data-val="owner_super"><span class="radio"></span>Owner + Super Admin</div>
+      <div class="q-opt" data-val="all_admins"><span class="radio"></span>All admin roles (masked card/account numbers)</div>
+    </div>
+    <div class="q-other"><textarea placeholder="Other..."></textarea></div>
+  </div>
+</div>
+
+<div class="q-divider"></div>
+
+<div class="q-section">
+  <div class="q-section-title">Priority &amp; Scope <span class="q-badge">General</span></div>
+
+  <div class="q-card" data-q="phase_order">
+    <div class="q-label">Which phase should we tackle first?</div>
+    <div class="q-options" data-type="radio">
+      <div class="q-opt" data-val="p1"><span class="radio"></span>Phase 1: Global UI Polish (colors, badges, cleanup)</div>
+      <div class="q-opt" data-val="p2"><span class="radio"></span>Phase 2: Visitors &amp; Detail (contact formatting)</div>
+      <div class="q-opt" data-val="p4"><span class="radio"></span>Phase 4: Pixel Buttons (fix 5 broken action buttons)</div>
+      <div class="q-opt" data-val="p5"><span class="radio"></span>Phase 5: Overview/Home (landing page with graphs)</div>
+      <div class="q-opt" data-val="p9"><span class="radio"></span>Phase 9: Billing (must work before charging)</div>
+    </div>
+    <div class="q-other"><textarea placeholder="Other priority order..."></textarea></div>
+  </div>
+
+  <div class="q-card" data-q="mvp_scope">
+    <div class="q-label">For the first client-facing release, which pages need to be perfect?</div>
+    <div class="q-sublabel">Everything else can show "Coming Soon".</div>
+    <div class="q-options" data-type="multi">
+      <div class="q-opt" data-val="overview"><span class="check"></span>Overview / Home</div>
+      <div class="q-opt" data-val="visitors"><span class="check"></span>Visitors + Visitor Detail</div>
+      <div class="q-opt" data-val="companies"><span class="check"></span>Companies</div>
+      <div class="q-opt" data-val="pixels"><span class="check"></span>Pixel Management</div>
+      <div class="q-opt" data-val="analytics"><span class="check"></span>Analytics</div>
+      <div class="q-opt" data-val="sessions"><span class="check"></span>Sessions</div>
+      <div class="q-opt" data-val="reports"><span class="check"></span>Reports &amp; Exports</div>
+      <div class="q-opt" data-val="billing"><span class="check"></span>Billing</div>
+      <div class="q-opt" data-val="team"><span class="check"></span>Team Members</div>
+      <div class="q-opt" data-val="integrations"><span class="check"></span>Integrations</div>
+    </div>
+    <div class="q-other"><textarea placeholder="Other pages or notes..."></textarea></div>
+  </div>
+
+  <div class="q-card" data-q="general_notes">
+    <div class="q-label">Anything else we should know?</div>
+    <div class="q-sublabel">Additional context, priorities, concerns, timeline expectations.</div>
+    <div class="q-other"><textarea placeholder="Type here..." style="min-height:120px"></textarea></div>
+  </div>
+</div>
+
+<div class="copy-bar">
+  <button class="copy-btn primary" id="copy-all">Copy All Responses</button>
+  <button class="copy-btn secondary" id="clear-all">Clear All</button>
+</div>
+
+</div>
 
 <div class="footer">ArkData Platform &middot; Generated Apr 9, 2026</div>
 
 </div>
 
 <script>
-const phases = [
+// Tab navigation
+document.querySelectorAll('.page-nav button').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.page-nav button').forEach(function(b) { b.classList.remove('active'); });
+    document.querySelectorAll('.page-section').forEach(function(s) { s.classList.remove('active'); });
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.getAttribute('data-tab')).classList.add('active');
+  });
+});
+
+// Option selection
+document.querySelectorAll('.q-opt').forEach(function(opt) {
+  opt.addEventListener('click', function() {
+    var container = opt.closest('.q-options');
+    var type = container.getAttribute('data-type');
+    if (type === 'radio') {
+      container.querySelectorAll('.q-opt').forEach(function(o) { o.classList.remove('selected'); });
+      opt.classList.add('selected');
+    } else {
+      opt.classList.toggle('selected');
+    }
+  });
+});
+
+// Copy all
+document.getElementById('copy-all').addEventListener('click', function() {
+  var lines = [];
+  lines.push('ARKDATA PLATFORM ROADMAP - QUESTIONNAIRE RESPONSES');
+  lines.push('=' .repeat(50));
+  lines.push('');
+
+  document.querySelectorAll('.q-card').forEach(function(card) {
+    var qId = card.getAttribute('data-q');
+    var label = card.querySelector('.q-label').textContent;
+    var selected = [];
+    card.querySelectorAll('.q-opt.selected').forEach(function(opt) {
+      selected.push(opt.textContent.trim());
+    });
+    var other = card.querySelector('.q-other textarea');
+    var otherText = other ? other.value.trim() : '';
+
+    lines.push(label);
+    if (selected.length > 0) {
+      selected.forEach(function(s) { lines.push('  > ' + s); });
+    } else {
+      lines.push('  > (no selection)');
+    }
+    if (otherText) {
+      lines.push('  Notes: ' + otherText);
+    }
+    lines.push('');
+  });
+
+  navigator.clipboard.writeText(lines.join('\n')).then(function() {
+    var btn = document.getElementById('copy-all');
+    btn.textContent = 'Copied!';
+    btn.classList.add('copied');
+    btn.classList.remove('primary');
+    setTimeout(function() {
+      btn.textContent = 'Copy All Responses';
+      btn.classList.remove('copied');
+      btn.classList.add('primary');
+    }, 2000);
+  });
+});
+
+// Clear all
+document.getElementById('clear-all').addEventListener('click', function() {
+  document.querySelectorAll('.q-opt.selected').forEach(function(o) { o.classList.remove('selected'); });
+  document.querySelectorAll('.q-other textarea').forEach(function(t) { t.value = ''; });
+});
+
+// Build phases (roadmap tab)
+var phases = [
   {n:1,t:"Global UI/UX Polish",d:"Colors, typography, consistent styling across all pages",p:"high",c:11,
    items:["Color system: grayish-blue to light blue (chatbot circle blue)|1","Metric cards: solid white backgrounds|0","Badges and filters: blue/black + light blue scheme|0","Status badges: Identified and Active to green|0","Toggle buttons: all green across site|0","Remove question mark icons from all headers|1","Remove global search placeholder text|0","Remove/subtle sort arrows on table headers|0","Gray text labels to white on dark backgrounds|0","Integration logos: replace emojis with real brand SVGs|1","Connect buttons: darker purple|0"],
    qa:"Visual regression on every page, dark mode consistency, WCAG AA contrast check"},
@@ -115,7 +460,7 @@ const phases = [
    items:["Sessions: derive real session data from events table|1","Duration format: exact seconds not >1m|0","Add session graphs: Total Sessions, Conversion Rates, Avg Duration, Device Types|1","Lost Traffic: CTA link Create and Connect Your Pixel Now (green)|1","Add lost traffic graphs: Lost Revenue, High Intent Lost, Lost Visitors|1","Fix No Data card typo|0","Recovery Playbooks: fix or relocate 3 broken buttons|0","Wire Export buttons on both pages|0","Status badges: blue background white text|0","Add Pixel connect hyperlink when no data|0"],
    qa:"Both pages load with real data, all exports valid, graphs render correctly, date filter works"},
   {n:4,t:"Pixel Action Buttons",d:"Fix 5 of 7 broken buttons on pixel table rows",p:"high",c:6,
-   items:["Analytics button: navigate to Analytics filtered by pixel|1","Visitors button: navigate to Visitors filtered by pixel|1","Copy Pixel button: clipboard copy with toast|1","Export button: trigger CSV export for pixel data|0","Settings button: open pixel edit (name, domain, webhook)|0","Show pixel script tag visibly, not just behind icon|1"],
+   items:["Analytics button: navigate to Analytics filtered by pixel|1","Visitors button: navigate to Visitors filtered by pixel|1","Copy Pixel button: clipboard copy with toast|1","Export button: trigger CSV export for pixel data|0","Settings button: open pixel edit (name, domain, webhook)|0","Show pixel script tag visibly not just behind icon|1"],
    qa:"All 7 buttons respond correctly, copy pastes match actual code, filtered views show correct data"},
   {n:5,t:"Overview / Home Page",d:"Landing page with real data, graphs, live feed",p:"high",c:9,
    items:["Title: Overview of Your Recaptured Visitors|1","Remove duplicate Top Pages section|0","Populate metric cards with real data|0","Add graphs: traffic trends, top sources, device breakdown, identity rate|1","Live identified feed: real-time recent visitors|1","Top pages: show actual visited pages from events|0","Mock data fallback for new tenants with no data|0","Total sessions icon: purple to blue|0","Customizable widget layout (stretch goal)|0"],
@@ -124,7 +469,7 @@ const phases = [
    items:["Fix Company export (internal error)|1","Persist export history across navigation|1","Remove Export Types card (internal only)|0","Simplify date picker (match analytics tab style)|0","CSV formatting: proper headers, formatted phones, no raw IDs|0","Export button on all data pages|0"],
    qa:"All 4 export types produce clean CSVs, history persists, files open in Excel/Sheets, 50K rows no timeout"},
   {n:7,t:"Dashboards, Segments & Funnels",d:"Fix save/persistence bugs, widget data",p:"low",c:10,
-   items:["Dashboard: fix save (blank white page bug)|1","Dashboard: wire duplicate, compare, forecast|0","Dashboard widgets: pull real data|0","Segments: fix Save Segment persistence|1","Segments: wire Preview (query PG, show count + sample)|0","Segments: add >= and <= operators|0","Funnels: fix Save Funnel persistence|0","Funnels: step-by-step conversion visualization|0"],
+   items:["Dashboard: fix save (blank white page bug)|1","Dashboard: wire duplicate, compare, forecast|0","Dashboard widgets: pull real data|0","Segments: fix Save Segment persistence|1","Segments: wire Preview (query PG show count + sample)|0","Segments: add >= and <= operators|0","Funnels: fix Save Funnel persistence|0","Funnels: step-by-step conversion visualization|0"],
    qa:"Create, save, navigate away, return: all data intact. Preview matches manual PG query."},
   {n:8,t:"Integrations & Automations",d:"Fix save persistence, better UX",p:"low",c:5,
    items:["Fix integration settings save (config does not persist)|1","Change integration grid: 3-column to 2-column|0","Real SVG logos for all platforms|0","Automation toggle labels: Turn On / Turn Off|0","Priority field: add tooltip explaining Priority 0|0"],
@@ -134,46 +479,46 @@ const phases = [
    qa:"Plaid connect works E2E, super_admin sees masked details, no 3rd-party scripts load on billing page"},
 ];
 
-const container = document.getElementById('phases');
+var phaseContainer = document.getElementById('phases');
 phases.forEach(function(p, idx) {
-  const phase = document.createElement('div');
+  var phase = document.createElement('div');
   phase.className = 'phase' + (idx === 0 ? ' open' : '');
 
-  const header = document.createElement('div');
+  var header = document.createElement('div');
   header.className = 'phase-header';
   header.addEventListener('click', function() { phase.classList.toggle('open'); });
 
-  const num = document.createElement('div');
+  var num = document.createElement('div');
   num.className = 'phase-num p' + p.n;
   num.textContent = p.n;
 
-  const info = document.createElement('div');
+  var info = document.createElement('div');
   info.className = 'phase-info';
-  const h3 = document.createElement('h3');
+  var h3 = document.createElement('h3');
   h3.textContent = p.t;
-  const desc = document.createElement('div');
+  var desc = document.createElement('div');
   desc.className = 'desc';
   desc.textContent = p.d;
   info.appendChild(h3);
   info.appendChild(desc);
 
-  const tags = document.createElement('div');
+  var tags = document.createElement('div');
   tags.className = 'phase-tags';
-  const taskCount = document.createElement('span');
-  taskCount.textContent = p.c + ' tasks';
-  const tag = document.createElement('span');
-  tag.className = 'tag ' + p.p;
-  tag.textContent = p.p;
-  tags.appendChild(taskCount);
-  tags.appendChild(tag);
+  var tc = document.createElement('span');
+  tc.textContent = p.c + ' tasks';
+  var tg = document.createElement('span');
+  tg.className = 'tag ' + p.p;
+  tg.textContent = p.p;
+  tags.appendChild(tc);
+  tags.appendChild(tg);
 
-  const chev = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  var chev = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   chev.setAttribute('class', 'chevron');
   chev.setAttribute('viewBox', '0 0 24 24');
   chev.setAttribute('fill', 'none');
   chev.setAttribute('stroke', 'currentColor');
   chev.setAttribute('stroke-width', '2');
-  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
   path.setAttribute('d', 'M9 18l6-6-6-6');
   chev.appendChild(path);
 
@@ -182,21 +527,19 @@ phases.forEach(function(p, idx) {
   header.appendChild(tags);
   header.appendChild(chev);
 
-  const body = document.createElement('div');
+  var body = document.createElement('div');
   body.className = 'phase-body';
 
-  const ul = document.createElement('ul');
+  var ul = document.createElement('ul');
   ul.className = 'task-list';
   p.items.forEach(function(item) {
     var parts = item.split('|');
-    var text = parts[0];
-    var isKey = parts[1] === '1';
     var li = document.createElement('li');
     var bullet = document.createElement('span');
-    bullet.className = 'bullet' + (isKey ? ' key' : '');
+    bullet.className = 'bullet' + (parts[1] === '1' ? ' key' : '');
     li.appendChild(bullet);
     var span = document.createElement('span');
-    span.textContent = text;
+    span.textContent = parts[0];
     li.appendChild(span);
     ul.appendChild(li);
   });
@@ -216,7 +559,7 @@ phases.forEach(function(p, idx) {
 
   phase.appendChild(header);
   phase.appendChild(body);
-  container.appendChild(phase);
+  phaseContainer.appendChild(phase);
 });
 </script>
 </body>
