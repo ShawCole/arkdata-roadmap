@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ArkData Platform Roadmap</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0e1a;--s1:#111827;--s2:#1a2035;--border:#1e2a40;--text:#e2e8f0;--dim:#94a3b8;--muted:#64748b;--blue:#3b82f6;--green:#10b981;--amber:#f59e0b;--red:#ef4444;--violet:#8b5cf6;--cyan:#06b6d4;--mono:'SF Mono','Fira Code',monospace;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+html{font-size:14px;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;min-height:100vh}
+
+.container{max-width:1100px;margin:0 auto;padding:2rem 1.5rem 4rem}
+
+.header{text-align:center;padding:3rem 0 2.5rem;border-bottom:1px solid var(--border);margin-bottom:2.5rem}
+.header h1{font-size:2rem;font-weight:700;letter-spacing:-.02em}
+.header h1 span{color:var(--blue)}
+.header .subtitle{color:var(--dim);font-size:1rem;margin-top:.5rem}
+.header .meta{display:flex;justify-content:center;gap:2rem;margin-top:1.25rem;font-family:var(--mono);font-size:.75rem;color:var(--muted)}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:2.5rem}
+.stat{background:var(--s1);border:1px solid var(--border);border-radius:10px;padding:1.25rem;text-align:center;position:relative;overflow:hidden}
+.stat::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.stat.blue::before{background:var(--blue)}.stat.green::before{background:var(--green)}.stat.violet::before{background:var(--violet)}.stat.amber::before{background:var(--amber)}
+.stat .val{font-family:var(--mono);font-size:2rem;font-weight:700;line-height:1}
+.stat .label{font-size:.7rem;color:var(--dim);text-transform:uppercase;letter-spacing:.08em;margin-top:.35rem}
+
+.phase{background:var(--s1);border:1px solid var(--border);border-radius:12px;margin-bottom:1.25rem;overflow:hidden;transition:border-color .2s}
+.phase:hover{border-color:var(--blue)}
+.phase-header{display:flex;align-items:center;gap:1rem;padding:1.25rem 1.5rem;cursor:pointer;user-select:none}
+.phase-num{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700;font-size:.85rem;flex-shrink:0}
+.p1{background:rgba(59,130,246,.15);color:var(--blue)}
+.p2{background:rgba(16,185,129,.15);color:var(--green)}
+.p3{background:rgba(6,182,212,.15);color:var(--cyan)}
+.p4{background:rgba(139,92,246,.15);color:var(--violet)}
+.p5{background:rgba(245,158,11,.15);color:var(--amber)}
+.p6{background:rgba(59,130,246,.15);color:var(--blue)}
+.p7{background:rgba(16,185,129,.15);color:var(--green)}
+.p8{background:rgba(139,92,246,.15);color:var(--violet)}
+.p9{background:rgba(239,68,68,.15);color:var(--red)}
+.phase-info{flex:1}
+.phase-info h3{font-size:1.05rem;font-weight:600}
+.phase-info .desc{font-size:.8rem;color:var(--dim);margin-top:.15rem}
+.phase-tags{display:flex;gap:1.25rem;font-family:var(--mono);font-size:.7rem;color:var(--muted);align-items:center}
+.tag{padding:.2rem .5rem;border-radius:4px;font-weight:600;font-size:.65rem;text-transform:uppercase;letter-spacing:.04em}
+.tag.high{background:rgba(239,68,68,.12);color:var(--red)}
+.tag.med{background:rgba(245,158,11,.12);color:var(--amber)}
+.tag.low{background:rgba(16,185,129,.12);color:var(--green)}
+.chevron{width:20px;height:20px;color:var(--muted);transition:transform .2s;flex-shrink:0}
+.phase.open .chevron{transform:rotate(90deg)}
+
+.phase-body{display:none;padding:0 1.5rem 1.25rem;border-top:1px solid var(--border)}
+.phase.open .phase-body{display:block}
+.task-list{list-style:none;padding:0;margin-top:1rem}
+.task-list li{display:flex;align-items:flex-start;gap:.6rem;padding:.4rem 0;font-size:.85rem;color:var(--text)}
+.bullet{width:6px;height:6px;border-radius:50%;background:var(--muted);margin-top:.5rem;flex-shrink:0}
+.bullet.key{background:var(--blue)}
+.qa-box{margin-top:1rem;padding:.75rem 1rem;background:var(--s2);border-radius:8px;border-left:3px solid var(--green)}
+.qa-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--green);margin-bottom:.4rem;font-family:var(--mono);font-weight:600}
+.qa-text{font-size:.8rem;color:var(--dim);line-height:1.5}
+
+.source{margin-top:2.5rem;padding:1.5rem;background:var(--s1);border:1px solid var(--border);border-radius:10px}
+.source h3{font-size:.85rem;font-weight:600;margin-bottom:.75rem}
+.source-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.75rem}
+.source-item{display:flex;align-items:center;gap:.5rem;font-size:.8rem;color:var(--dim)}
+
+.footer{text-align:center;padding:2rem 0 0;color:var(--muted);font-size:.75rem;font-family:var(--mono)}
+
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}.phase-tags{display:none}.source-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="header">
+  <h1>Ark <span>Data</span></h1>
+  <p class="subtitle">Platform Roadmap &mdash; CEO Feedback Implementation</p>
+  <div class="meta">
+    <span>Source: CEO Review (Apr 7, 2026)</span>
+    <span>9 Phases &middot; 70+ Tasks</span>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat blue"><div class="val">9</div><div class="label">Phases</div></div>
+  <div class="stat green"><div class="val">70+</div><div class="label">Tasks</div></div>
+  <div class="stat violet"><div class="val">9</div><div class="label">QA Checkpoints</div></div>
+  <div class="stat amber"><div class="val">12</div><div class="label">Source Inputs</div></div>
+</div>
+
+<div id="phases"></div>
+
+<div class="source">
+  <h3>Source Materials</h3>
+  <div class="source-grid">
+    <div class="source-item">9 voice memos (22 min)</div>
+    <div class="source-item">3 annotated screenshots</div>
+    <div class="source-item">Transcribed &amp; categorized</div>
+  </div>
+</div>
+
+<div class="footer">ArkData Platform &middot; Generated Apr 9, 2026</div>
+
+</div>
+
+<script>
+const phases = [
+  {n:1,t:"Global UI/UX Polish",d:"Colors, typography, consistent styling across all pages",p:"high",c:11,
+   items:["Color system: grayish-blue to light blue (chatbot circle blue)|1","Metric cards: solid white backgrounds|0","Badges and filters: blue/black + light blue scheme|0","Status badges: Identified and Active to green|0","Toggle buttons: all green across site|0","Remove question mark icons from all headers|1","Remove global search placeholder text|0","Remove/subtle sort arrows on table headers|0","Gray text labels to white on dark backgrounds|0","Integration logos: replace emojis with real brand SVGs|1","Connect buttons: darker purple|0"],
+   qa:"Visual regression on every page, dark mode consistency, WCAG AA contrast check"},
+  {n:2,t:"Visitors & Visitor Detail",d:"Contact formatting, data cleanup, remove clutter",p:"high",c:12,
+   items:["Phone numbers: remove landlines, show mobile only|1","Phone format: display as (000) 000-0000|1","Email display: show only 1 personal + 1 business email|0","Remove concatenated email row at bottom|0","Remove demographics section from visitor detail|1","Remove First Seen from detail header|0","Fix phone type unknown to mobile/landline|0","IntentCore badge to green|0","Better action icons in visitor detail header|0","Remove dash from Visitors landing on your site|0","Wire up Export button to working CSV export|1","ISP toggle: clearer label and tooltip|0"],
+   qa:"5+ visitor details verified, no landlines visible, export produces valid CSV, mobile responsive"},
+  {n:3,t:"Sessions & Lost Traffic",d:"Wire real data, add graphs, fix exports",p:"med",c:18,
+   items:["Sessions: derive real session data from events table|1","Duration format: exact seconds not >1m|0","Add session graphs: Total Sessions, Conversion Rates, Avg Duration, Device Types|1","Lost Traffic: CTA link Create and Connect Your Pixel Now (green)|1","Add lost traffic graphs: Lost Revenue, High Intent Lost, Lost Visitors|1","Fix No Data card typo|0","Recovery Playbooks: fix or relocate 3 broken buttons|0","Wire Export buttons on both pages|0","Status badges: blue background white text|0","Add Pixel connect hyperlink when no data|0"],
+   qa:"Both pages load with real data, all exports valid, graphs render correctly, date filter works"},
+  {n:4,t:"Pixel Action Buttons",d:"Fix 5 of 7 broken buttons on pixel table rows",p:"high",c:6,
+   items:["Analytics button: navigate to Analytics filtered by pixel|1","Visitors button: navigate to Visitors filtered by pixel|1","Copy Pixel button: clipboard copy with toast|1","Export button: trigger CSV export for pixel data|0","Settings button: open pixel edit (name, domain, webhook)|0","Show pixel script tag visibly, not just behind icon|1"],
+   qa:"All 7 buttons respond correctly, copy pastes match actual code, filtered views show correct data"},
+  {n:5,t:"Overview / Home Page",d:"Landing page with real data, graphs, live feed",p:"high",c:9,
+   items:["Title: Overview of Your Recaptured Visitors|1","Remove duplicate Top Pages section|0","Populate metric cards with real data|0","Add graphs: traffic trends, top sources, device breakdown, identity rate|1","Live identified feed: real-time recent visitors|1","Top pages: show actual visited pages from events|0","Mock data fallback for new tenants with no data|0","Total sessions icon: purple to blue|0","Customizable widget layout (stretch goal)|0"],
+   qa:"Loads in <2s, all graphs render, live feed updates, no duplicates, clean empty state for new tenants"},
+  {n:6,t:"Reports & Exports",d:"Fix broken exports, persist history, clean CSV output",p:"med",c:6,
+   items:["Fix Company export (internal error)|1","Persist export history across navigation|1","Remove Export Types card (internal only)|0","Simplify date picker (match analytics tab style)|0","CSV formatting: proper headers, formatted phones, no raw IDs|0","Export button on all data pages|0"],
+   qa:"All 4 export types produce clean CSVs, history persists, files open in Excel/Sheets, 50K rows no timeout"},
+  {n:7,t:"Dashboards, Segments & Funnels",d:"Fix save/persistence bugs, widget data",p:"low",c:10,
+   items:["Dashboard: fix save (blank white page bug)|1","Dashboard: wire duplicate, compare, forecast|0","Dashboard widgets: pull real data|0","Segments: fix Save Segment persistence|1","Segments: wire Preview (query PG, show count + sample)|0","Segments: add >= and <= operators|0","Funnels: fix Save Funnel persistence|0","Funnels: step-by-step conversion visualization|0"],
+   qa:"Create, save, navigate away, return: all data intact. Preview matches manual PG query."},
+  {n:8,t:"Integrations & Automations",d:"Fix save persistence, better UX",p:"low",c:5,
+   items:["Fix integration settings save (config does not persist)|1","Change integration grid: 3-column to 2-column|0","Real SVG logos for all platforms|0","Automation toggle labels: Turn On / Turn Off|0","Priority field: add tooltip explaining Priority 0|0"],
+   qa:"Connect, configure, save, disconnect, reconnect: config persisted. All logos render as real brands."},
+  {n:9,t:"Billing & Security",d:"Secure billing flow, fix Plaid, role-based access",p:"high",c:5,
+   items:["Fix Plaid Connect Bank (internal error)|1","Security audit: no tracking pixels on billing page|1","Role-based access: super_admin cannot see bank details|0","Evaluate external Plaid redirect vs in-app flow|0","CSP headers preventing third-party scripts on billing page|0"],
+   qa:"Plaid connect works E2E, super_admin sees masked details, no 3rd-party scripts load on billing page"},
+];
+
+const container = document.getElementById('phases');
+phases.forEach(function(p, idx) {
+  const phase = document.createElement('div');
+  phase.className = 'phase' + (idx === 0 ? ' open' : '');
+
+  const header = document.createElement('div');
+  header.className = 'phase-header';
+  header.addEventListener('click', function() { phase.classList.toggle('open'); });
+
+  const num = document.createElement('div');
+  num.className = 'phase-num p' + p.n;
+  num.textContent = p.n;
+
+  const info = document.createElement('div');
+  info.className = 'phase-info';
+  const h3 = document.createElement('h3');
+  h3.textContent = p.t;
+  const desc = document.createElement('div');
+  desc.className = 'desc';
+  desc.textContent = p.d;
+  info.appendChild(h3);
+  info.appendChild(desc);
+
+  const tags = document.createElement('div');
+  tags.className = 'phase-tags';
+  const taskCount = document.createElement('span');
+  taskCount.textContent = p.c + ' tasks';
+  const tag = document.createElement('span');
+  tag.className = 'tag ' + p.p;
+  tag.textContent = p.p;
+  tags.appendChild(taskCount);
+  tags.appendChild(tag);
+
+  const chev = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  chev.setAttribute('class', 'chevron');
+  chev.setAttribute('viewBox', '0 0 24 24');
+  chev.setAttribute('fill', 'none');
+  chev.setAttribute('stroke', 'currentColor');
+  chev.setAttribute('stroke-width', '2');
+  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  path.setAttribute('d', 'M9 18l6-6-6-6');
+  chev.appendChild(path);
+
+  header.appendChild(num);
+  header.appendChild(info);
+  header.appendChild(tags);
+  header.appendChild(chev);
+
+  const body = document.createElement('div');
+  body.className = 'phase-body';
+
+  const ul = document.createElement('ul');
+  ul.className = 'task-list';
+  p.items.forEach(function(item) {
+    var parts = item.split('|');
+    var text = parts[0];
+    var isKey = parts[1] === '1';
+    var li = document.createElement('li');
+    var bullet = document.createElement('span');
+    bullet.className = 'bullet' + (isKey ? ' key' : '');
+    li.appendChild(bullet);
+    var span = document.createElement('span');
+    span.textContent = text;
+    li.appendChild(span);
+    ul.appendChild(li);
+  });
+  body.appendChild(ul);
+
+  var qaBox = document.createElement('div');
+  qaBox.className = 'qa-box';
+  var qaLabel = document.createElement('div');
+  qaLabel.className = 'qa-label';
+  qaLabel.textContent = 'QA Checkpoint';
+  var qaText = document.createElement('div');
+  qaText.className = 'qa-text';
+  qaText.textContent = p.qa;
+  qaBox.appendChild(qaLabel);
+  qaBox.appendChild(qaText);
+  body.appendChild(qaBox);
+
+  phase.appendChild(header);
+  phase.appendChild(body);
+  container.appendChild(phase);
+});
+</script>
+</body>
+</html>
